@@ -68,8 +68,11 @@ Local only (`create_wallet` and `my_wallet` work without a key; the rest need `S
 | `claim_display_name` | one call: forward record + reverse record + primary — the agent now *has a name* |
 | `set_profile` | publish org/url/email/description/… on a held name (empty value retracts) |
 | `set_record` / `transfer_name` / `accept_name_transfer` | manage held names |
-| `claim_namespace` / `claim_status` / `withdraw_claim` | announce a claim on a top-level namespace for this wallet (opens the timelocked window; auto-executes if unopposed), watch it, or cancel it |
-| `issue_name` / `reclaim_name` | namespace-owner powers (the wallet must own the namespace on chain) |
+| `claim_namespace` / `claim_status` / `withdraw_claim` | announce a claim on a top-level namespace (timelocked window, auto-executes unopposed), watch it, or cancel it |
+| `activate_namespace` | deploy a claimed namespace's Registrar (one-time, required before issuing; pick reclaimable/permanent policy) |
+| `issue_name` / `issue_batch` / `reclaim_name` / `renew_name` | issue (single/bulk), reclaim, renew — in a namespace the wallet owns |
+| `set_treasury` / `set_resolver` / `make_permanent` | reclaim custody · resolver pointer · the irreversible one-way door (guarded) |
+| `transfer_namespace` / `accept_namespace_transfer` / `cancel_namespace_transfer` / `namespace_status` | two-step namespace handover · owner/policy/permanence reads |
 
 ## The agent-identity flow
 
