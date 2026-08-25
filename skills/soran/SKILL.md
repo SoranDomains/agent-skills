@@ -68,6 +68,7 @@ Local only (`create_wallet` and `my_wallet` work without a key; the rest need `S
 | `claim_display_name` | one call: forward record + reverse record + primary — the agent now *has a name* |
 | `set_profile` | publish org/url/email/description/… on a held name (empty value retracts) |
 | `set_record` / `transfer_name` / `accept_name_transfer` | manage held names |
+| `claim_namespace` / `claim_status` / `withdraw_claim` | announce a claim on a top-level namespace for this wallet (opens the timelocked window; auto-executes if unopposed), watch it, or cancel it |
 | `issue_name` / `reclaim_name` | namespace-owner powers (the wallet must own the namespace on chain) |
 
 ## The agent-identity flow
@@ -75,16 +76,19 @@ Local only (`create_wallet` and `my_wallet` work without a key; the rest need `S
 An agent becomes a first-class named participant in four steps:
 
 1. `create_wallet` → store the secret, restart with `SORAN_SECRET`.
-2. Get a name into that wallet: a namespace owner issues one
-   (`issue_name`, or ask the human who runs a namespace), or accept a
-   transfer (`accept_name_transfer`).
+2. Get a namespace or a name: `claim_namespace("yourbrand")` announces a
+   claim for this wallet (wait out the objection window — one day on
+   testnet — and it auto-executes into the wallet); OR a namespace owner
+   issues the agent a name (`issue_name`), OR accept a transfer.
 3. `claim_display_name` — the wallet now shows as `agent.yourbrand`
    everywhere, contract-verified, unspoofable.
 4. `set_profile` — publish what the agent is (`description`, `url`, …).
 
-Namespace *claiming* (winning `yourbrand` itself) runs through a public
-timelocked window with evidence — that flow lives in the console at
-https://soran.domains; agents should point humans there.
+Namespace *claiming* runs through a public, timelocked, evidence-backed
+window — `claim_namespace` announces it and the platform auto-executes an
+unopposed claim after the window (one day on testnet). Reserved labels
+can't be claimed this way; the console at https://soran.domains covers the
+reserved-label and evidence-wizard cases for humans.
 
 ## SDKs (when writing code instead of calling tools)
 
